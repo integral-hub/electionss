@@ -1,0 +1,71 @@
+.position-group {
+  margin-bottom: 30px;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 20px;
+}
+
+.position-title {
+  font-size: 1.3em;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.candidate-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.candidate-card {
+  text-align: center;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  padding: 10px;
+  width: 150px;
+  transition: 0.2s;
+  background-color: #f8f8f8;
+  cursor: pointer;
+}
+
+.candidate-card:hover,
+.candidate-card input:checked + img {
+  box-shadow: 0 0 5px #007bff;
+  transform: scale(1.03);
+}
+
+.candidate-photo {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.candidate-name {
+  margin: 10px 0 5px;
+  font-weight: bold;
+  color: #222;
+}
+
+.vote-label {
+  display: block;
+  margin-top: 5px;
+  color: #007bff;
+  cursor: pointer;
+}
+
+.submit-btn {
+  display: block;
+  margin-top: 30px;
+  padding: 10px 20px;
+  font-size: 1.1em;
+  border: none;
+  border-radius: 8px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+}
+
+.submit-btn:hover {
+  background-color: #218838;
+}
