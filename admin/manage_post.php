@@ -1,4 +1,4 @@
-<?php
+php
 ini_set('session.cookie_httponly', 1);
 ini_set('session.cookie_secure', 1);
 ini_set('session.use_strict_mode', 1);
@@ -26,9 +26,8 @@ function sanitize_input($input) {
 // ✅ Add new position
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_position'])) {
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        http_response_code(404);
-        include __DIR__ . '/../404.php';
-        exit();
+        header("Location: ../404.php");
+        exit;
     }
 
     $name = sanitize_input($_POST['name']);
@@ -41,9 +40,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_position'])) {
 // ✅ Update position
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_position'])) {
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        http_response_code(404);
-        include __DIR__ . '/../404.php';
-        exit();
+        header("Location: ../404.php");
+        exit;
     }
 
     $id = filter_var($_POST['id'], FILTER_VALIDATE_INT);
@@ -58,9 +56,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['update_position'])) {
 // ✅ Delete position (via POST only now)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['delete_position'])) {
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        http_response_code(404);
-        include __DIR__ . '/../404.php';
-        exit();
+        header("Location: ../404.php");
+        exit;
     }
 
     $id = filter_var($_POST['delete_id'], FILTER_VALIDATE_INT);

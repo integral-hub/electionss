@@ -12,16 +12,10 @@ require_once "helper/upload.php";
 
 $user = new User();
 
-// =======================
-// FLASH MESSAGES
-// =======================
 $error = $_SESSION['error'] ?? '';
 $success = $_SESSION['success'] ?? '';
 unset($_SESSION['error'], $_SESSION['success']); // show once
 
-// =======================
-// CSRF TOKEN
-// =======================
 if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
@@ -62,25 +56,71 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($_FILES['image1']['size'] > $maxFileSize || $_FILES['image2']['size'] > $maxFileSize) {
             $_SESSION['error'] = "Images must be less than 3MB.";
         } else {
-            try {
-                $image1_url = uploadToCloudinary($_FILES['image1']['tmp_name'], 'election/users');
-                $image2_url = uploadToCloudinary($_FILES['image2']['tmp_name'], 'election/users');
 
-                $result = $user->register($full_name, $email, $password, $matricno, $assoc_id, $image1_url, $image2_url);
-                if ($result['success']) {
-                    $_SESSION['success'] = "Registration successful! Please check your email to verify your account.";
-                    $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // regenerate CSRF
-                } else {
-                    $_SESSION['error'] = implode("<br>", $result['errors']);
+            $pendingDir = __DIR__ . '/helper/pending_uploads/';
+            if (!is_dir($pendingDir)) {
+                mkdir($pendingDir, 0755, true);
+            }
+
+            $localPaths = [];
+            $baseUrl = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") 
+                        . "://{$_SERVER['HTTP_HOST']}" . dirname($_SERVER['PHP_SELF']) . '/helper/pending_uploads/';
+
+            foreach (['image1', 'image2'] as $key) {
+                if (!empty($_FILES[$key]['tmp_name'])) {
+                    $ext = pathinfo($_FILES[$key]['name'], PATHINFO_EXTENSION);
+                    $safeName = uniqid($key . '_', true) . '.' . strtolower($ext);
+                    $dest = $pendingDir . $safeName;
+
+                    if (!move_uploaded_file($_FILES[$key]['tmp_name'], $dest)) {
+                        error_log("Failed to move uploaded file: {$key} to {$dest}");
+                        $_SESSION['error'] = "Failed to upload file: {$key}.";
+                        header("Location: " . $_SERVER['PHP_SELF']);
+                        exit();
+                    }
+
+                    // store full URL path
+                    $localPaths[$key] = $baseUrl . $safeName;
                 }
-            } catch (Exception $e) {
-                $_SESSION['error'] = "Error: " . $e->getMessage();
+            }
+
+            $result = $user->register($full_name, $email, $password, $matricno, $assoc_id, $localPaths['image1'], $localPaths['image2']);
+            if ($result['success']) {
+             $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // regenerate CSRF
+    echo "<!doctype html>
+    <html lang='en'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+        <title>Registration Successful</title>
+        <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' rel='stylesheet'>
+        <meta http-equiv='refresh' content='5;url=login.php'>
+    </head>
+    <body class='bg-light'>
+    <div class='container mt-5'>
+        <div class='row justify-content-center'>
+            <div class='col-md-6'>
+                <div class='card shadow-sm'>
+                    <div class='card-body text-center'>
+                        <h3 class='card-title mb-4 text-success'>Success!</h3>
+                        <p>$success</p>
+                        <p>If you are not redirected automatically, <a href='login.php'>click here</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </body>
+    </html>";
+    exit();
+            } else {
+                $_SESSION['error'] = isset($result['errors']) ? implode(', ', $result['errors']) : "Registration failed.";
+                header("Location: " . $_SERVER['PHP_SELF']);
+                exit();
             }
         }
     }
 
-    header("Location: " . $_SERVER['PHP_SELF']);
-    exit();
 }
 ?>
 
@@ -157,7 +197,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
 </div>
 
-<!-- ✅ Auto-hide alert after 5 seconds -->
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const alertBox = document.getElementById('alert-message');
@@ -165,8 +204,8 @@ document.addEventListener('DOMContentLoaded', function () {
         setTimeout(() => {
             alertBox.classList.remove('show');
             alertBox.classList.add('fade');
-            setTimeout(() => alertBox.remove(), 500); // remove from DOM after fade
-        }, 5000); // 5 seconds
+            setTimeout(() => alertBox.remove(), 500);
+        }, 5000);
     }
 });
 </script>

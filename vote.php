@@ -17,9 +17,8 @@ if (!isset($_SESSION['vid']) || $_SESSION['vid'] !== $_SESSION['csrf_token'] || 
 
 // ✅ CSRF token setup
 if (empty($_SESSION['csrf_token'])) {
-    http_response_code(404);
-    include __DIR__ . '/404.php';
-    exit();
+        header("Location: 404.php");
+        exit;
 }
 
 $vote = new Vote();
@@ -38,9 +37,8 @@ $hasVoted = $vote->hasVoted($user_id);
 // ✅ Handle vote submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$hasVoted) {
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        http_response_code(404);
-        include __DIR__. '/404.php';
-        exit();
+        header("Location: 404.php");
+        exit;
     }
 
     if (isset($_POST['votes']) && is_array($_POST['votes'])) {
@@ -68,7 +66,7 @@ $positions = $position->getAll();
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Election System - Vote</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="../asset/style.css" />
+  <link rel="stylesheet" href="asset/style.css" />
   <style>
     .vote-header {
       background-color: #e9ecef;

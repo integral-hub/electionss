@@ -1,0 +1,21 @@
+# Composer dependencies
+/vendor/
+
+# Composer lock file 
+/composer.lock
+
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs and cache
+error_log.php
+/classes/cache/
+tmp/
+
+
+
+
+

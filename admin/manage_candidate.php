@@ -29,9 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // CSRF token verification
     if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
-        http_response_code(404);
-        include __DIR__ . '/../404.php';
-        exit();
+        header("Location: ../404.php");
+        exit;
     }
 
     // Add new candidate
@@ -106,8 +105,16 @@ $positions = $position->getAll();
 <head>
     <meta charset="utf-8">
     <title>Manage Candidates</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
     <style>
+        .navbar {
+             position: relative;
+             z-index: 1050; 
+        }
+        .popup {
+            z-index: 1040; 
+        }
+
         body { font-family: Arial, sans-serif; background: #f5f5f5; }
         .container { width: 90%; margin: 30px auto; background: #fff; padding: 20px; border-radius: 8px; }
         h2 { margin-bottom: 20px; }
@@ -127,8 +134,8 @@ $positions = $position->getAll();
 </head>
 <body>
 
-<?php include '../includes/header.php'; ?>
-<?php include '../includes/navbar.php'; ?>
+<?php include __DIR__. '/../includes/header.php'; ?>
+<?php include __DIR__.'/../includes/navbar.php'; ?>
 
 <div class="container">
     <h2>Manage Candidates</h2>

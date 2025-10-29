@@ -1,5 +1,6 @@
 <?php
 require_once "Database.php";
+require_once "Mail.php";
 
 class User {
     private $conn;
@@ -149,9 +150,16 @@ public function register($full_name, $email, $password, $matricno, $assoc_id, $i
     ]);
 
     // Send verification email
-    $subject = "Verify your email";
-    $message = "Click the link to verify your account: http://yourdomain.com/verify.php?token=$token";
-    mail($email, $subject, $message);
+$mailSent = (new Mail())
+    ->to($email)
+    ->from('no-reply@tuwco.org', 'FIBSU')
+    ->subject('Verify your email')
+    ->body("Hello $full_name,<br><a href='http://tuwco.org/root-aws-election.site/verify.php?token=$token'>Verify Email</a>")
+    ->send();
+
+if (!$mailSent) {
+    return ['success' => false, 'errors' => ['Failed to send verification email']];
+}
 
     return ['success' => true];
 }

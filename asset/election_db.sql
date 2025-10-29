@@ -32,28 +32,6 @@ CREATE TABLE `candidates` (
   `created_at` timestamp NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `candidates`
---
-
-INSERT INTO `candidates` (`id`, `position_id`, `name`, `image`, `created_at`) VALUES
-(1, 1, 'ADESOLA YUSUF', NULL, '2025-10-26 22:52:08'),
-(2, 6, 'MORUF FARUQ GBOLAHAN', NULL, '2025-10-26 22:53:31'),
-(3, 6, 'RAHMON AZEEZ AKOREDE', NULL, '2025-10-26 22:54:01'),
-(4, 3, 'RASHEED AZEEZ TIMILEYIN', NULL, '2025-10-26 22:54:31'),
-(5, 3, 'AKANJI TAIWO SHUKUROH', NULL, '2025-10-26 22:54:59'),
-(6, 12, 'OLADAPO TIMILEYIN', NULL, '2025-10-26 22:55:43'),
-(7, 12, 'KAZEEM FAISHAT KEHINDE', NULL, '2025-10-26 22:56:23'),
-(8, 7, 'AKINADE GLORY ESTHER', NULL, '2025-10-26 22:57:01'),
-(9, 13, 'KAREEM FATHIA OMODOLAPO', NULL, '2025-10-26 22:57:30'),
-(10, 11, 'SIYANBOLA SODIQ OLAMIDE', NULL, '2025-10-26 22:58:01'),
-(11, 10, 'OLADIPUPO SHUAIB AKOREDE', NULL, '2025-10-26 22:58:36'),
-(12, 9, 'MONSURU KHALID AYOBAMI', NULL, '2025-10-26 22:59:02'),
-(13, 5, 'ADEGBOYEGA AWANAT YETUNDE', NULL, '2025-10-26 22:59:37'),
-(14, 17, 'MAKINDE GIFT OLAITAN', NULL, '2025-10-26 23:00:13'),
-(15, 14, 'ADEDAPO TOHEEB OPEYEMI', NULL, '2025-10-26 23:00:46'),
-(16, 16, 'AYEDUN TAYO IDOWU', NULL, '2025-10-26 23:01:13'),
-(17, 15, 'ADELEKE A ADEMOLA', NULL, '2025-10-26 23:02:04');
 
 -- --------------------------------------------------------
 
@@ -84,12 +62,7 @@ INSERT INTO `positions` (`id`, `name`, `description`, `created_at`) VALUES
 (9, 'P.R.O 2', NULL, '2025-10-26 22:48:34'),
 (10, 'A.G.S', NULL, '2025-10-26 22:48:48'),
 (11, 'Auditor', NULL, '2025-10-26 22:49:06'),
-(12, 'Sport Director', NULL, '2025-10-26 22:49:22'),
-(13, 'Iyalode', NULL, '2025-10-26 22:49:39'),
-(14, 'E.I.C', NULL, '2025-10-26 22:50:11'),
-(15, 'Welfare Director 2', NULL, '2025-10-26 22:50:34'),
-(16, 'FOSSU REP 1', NULL, '2025-10-26 22:50:51'),
-(17, 'FOSSU REP 2', NULL, '2025-10-26 22:51:03');
+(12, 'Sport Director', NULL, '2025-10-26 22:49:22');
 
 -- --------------------------------------------------------
 
@@ -176,13 +149,13 @@ ALTER TABLE `votes`
 -- AUTO_INCREMENT for table `candidates`
 --
 ALTER TABLE `candidates`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1;
 
 --
 -- AUTO_INCREMENT for table `positions`
 --
 ALTER TABLE `positions`
-  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `users`

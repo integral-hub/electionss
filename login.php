@@ -17,10 +17,8 @@ if (empty($_SESSION['csrf_token'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!isset($_POST['csrf_token']) || $_POST['csrf_token'] !== $_SESSION['csrf_token']) {
                 // Set 404 HTTP header
-            http_response_code(404);
-            // Include the 404 page and exit
-            include __DIR__ . '/404.php';
-            exit();
+            header("Location: 404.php");
+            exit;
         }
 
     $email     = filter_var(trim($_POST['username'] ?? ''), FILTER_SANITIZE_EMAIL);
